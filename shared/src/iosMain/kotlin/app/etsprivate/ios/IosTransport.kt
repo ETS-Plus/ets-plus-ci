@@ -149,7 +149,9 @@ private fun RouteMap(legs: List<MapLeg>, focus: LatLng?, modifier: Modifier) {
                 }
                 val frame = bounds
                 if (frame != null) {
-                    map.setVisibleMapRect(frame, edgePadding = UIEdgeInsetsMake(60.0, 40.0, 40.0, 40.0), animated = false)
+                    platform.darwin.dispatch_async(platform.darwin.dispatch_get_main_queue()) {
+                        map.setVisibleMapRect(frame, edgePadding = UIEdgeInsetsMake(60.0, 40.0, 40.0, 40.0), animated = false)
+                    }
                 } else if (positions.granted()) {
                     positions.manager.location?.coordinate?.let { here ->
                         map.setRegion(MKCoordinateRegionMakeWithDistance(here, 1_500.0, 1_500.0), animated = false)
